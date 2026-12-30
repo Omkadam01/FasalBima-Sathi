@@ -1,11 +1,10 @@
-# Day 12 deployment
+# Deployment Guide
 
-## Completion requirements
+## Verification checklist
 
-Ruff, pytest and Docker CI must pass; merge the feature-branch PR only after green
-checks. Deploy on Render or Hugging Face Spaces, then verify the actual public URL
-and add it to README and the training tracker's Live URL cell for 2124UDSM2013.
-A configuration file alone does not complete Day 12.
+Ruff, pytest, and Docker CI must pass before deploying. Verify the actual public
+URL (`https://fasalbima-sathi.onrender.com/`) and confirm `/health`, WebSocket
+upgrade, and mandatory personal-claim refusal before promoting a release.
 
 ## Container architecture
 

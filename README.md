@@ -156,7 +156,8 @@ python -m pytest -q
 
 ## Documentation
 
-- [Technical Report (`docs/TECHNICAL_REPORT.md`)](docs/TECHNICAL_REPORT.md)
+- [Technical Report (`docs/TECHNICAL_REPORT.md`)](docs/TECHNICAL_REPORT.md) · [PDF (`docs/TECHNICAL_REPORT.pdf`)](docs/TECHNICAL_REPORT.pdf)
+- [Presentation (`docs/FasalBima-Sathi-Presentation.pptx`)](docs/FasalBima-Sathi-Presentation.pptx) · [PDF (`docs/FasalBima-Sathi-Presentation.pdf`)](docs/FasalBima-Sathi-Presentation.pdf)
 - [Engineering Defense & Evidence (`docs/engineering_defense.md`)](docs/engineering_defense.md)
 - [Production Notes (`docs/production_notes.md`)](docs/production_notes.md)
 - [Deployment Guide (`docs/deployment.md`)](docs/deployment.md)

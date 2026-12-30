@@ -1,6 +1,6 @@
 # FasalBima Sathi: engineering decisions and reproducible defense
 
-Owner: Om Kiran Kadam · 2124UDSM2013. Added 24 November 2026.
+Owner: Om Kiran Kadam. Added 24 November 2026.
 
 This is a Day 14 technical defense of implemented behavior, not a claim of new
 production features or personal rehearsal. Run the linked tests to challenge it.
