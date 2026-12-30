@@ -106,7 +106,7 @@ flowchart TD
 
 Source: [`eval/production_benchmark.json`](eval/production_benchmark.json) (unsuccessful first trial retained at [`eval/production_benchmark_first_attempt.json`](eval/production_benchmark_first_attempt.json)). These are local measurements, not public Render SLAs or adoption claims.
 
-### RAG Configuration Comparison (`eval/eval_set.json`, 15 scenarios)
+### RAG Evaluation: 2 Configurations Comparison (`eval/eval_set.json`, 15 scenarios)
 
 | Config | Chunk Size | Top-K | Evidence Support | Refusal Accuracy | Overall Accuracy | Result |
 |---|---:|---:|---:|---:|---:|---|
