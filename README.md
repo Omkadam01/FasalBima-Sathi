@@ -111,7 +111,7 @@ Source: [`eval/production_benchmark.json`](eval/production_benchmark.json) (unsu
 | Config | Chunk Size | Top-K | Evidence Support | Refusal Accuracy | Overall Accuracy | Result |
 |---|---:|---:|---:|---:|---:|---|
 | Config A | 400 chars | 3 | 69.2% | 100.0% | 60.0% | Alternative |
-| Config B | 750 chars | 5 | 84.6% | 100.0% | 73.3% | **Selected** |
+| Config B | 750 chars | 5 | 84.6% | 100.0% | 73.3% | **WINNER** |
 
 ---
 
