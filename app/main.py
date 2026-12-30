@@ -7,7 +7,12 @@ import uuid
 from fastapi import FastAPI, HTTPException, Query, Header
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from app.production import ProductionMiddleware, CURRENT_TRACE, annotate_result
+from app.production import (
+    CURRENT_TRACE,
+    ProductionMiddleware,
+    annotate_result,
+    resource_snapshot,
+)
 from pydantic import BaseModel, Field
 
 from app.agent_loop import run_agent_loop
@@ -150,8 +155,8 @@ OUT_OF_SCOPE_PATTERNS = (
 
 app = FastAPI(
     title="FasalBima Sathi API",
-    description="PMFBY crop insurance assistant with rule lookup, LLM chat, Chroma RAG, and LangGraph agent.",
-    version="0.13.0",
+    description="Standalone PMFBY crop insurance assistant with verified rule lookup, RAG, deterministic tools, and human-approved calculations.",
+    version="1.0.0",
 )
 
 app.add_middleware(ProductionMiddleware)
@@ -266,7 +271,9 @@ def health():
     return {
         "status": "ok",
         "product": "FasalBima Sathi",
+        "version": "1.0.0",
         "records_count": len(records),
+        "runtime": resource_snapshot(),
         "disclaimer": DISCLAIMER,
     }
 

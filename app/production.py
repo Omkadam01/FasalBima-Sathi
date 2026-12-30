@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 import hashlib
 import json
 import logging
+import os
 import threading
 import time
 import uuid
@@ -62,6 +63,69 @@ class AnswerCache:
 
 
 ANSWER_CACHE = AnswerCache()
+STARTED_AT = time.monotonic()
+
+
+class RateLimiter:
+    """Thread-safe sliding-window per-client rate limiter (0 disables limiting)."""
+
+    def __init__(self, max_requests: int = 0, window_seconds: int = 60, clock=time.monotonic):
+        self.max_requests = max(0, int(max_requests))
+        self.window_seconds = max(1, int(window_seconds))
+        self.clock = clock
+        self._hits: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
+    def allow(self, client_key: str) -> tuple[bool, int]:
+        if self.max_requests == 0:
+            return True, 0
+        now = self.clock()
+        cutoff = now - self.window_seconds
+        with self._lock:
+            timestamps = [t for t in self._hits.get(client_key, []) if t > cutoff]
+            if len(timestamps) >= self.max_requests:
+                retry_after = max(1, int(self.window_seconds - (now - timestamps[0])) + 1)
+                self._hits[client_key] = timestamps
+                return False, retry_after
+            timestamps.append(now)
+            self._hits[client_key] = timestamps
+            # Opportunistic cleanup to keep memory bounded
+            if len(self._hits) > 2048:
+                stale = [k for k, v in self._hits.items() if not v or v[-1] <= cutoff]
+                for k in stale:
+                    del self._hits[k]
+            return True, 0
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+
+
+def _configured_rate_limit() -> tuple[int, int]:
+    try:
+        limit = int(os.environ.get("FASALBIMA_RATE_LIMIT_REQUESTS", "0"))
+    except ValueError:
+        limit = 0
+    try:
+        window = int(os.environ.get("FASALBIMA_RATE_LIMIT_WINDOW_SECONDS", "60"))
+    except ValueError:
+        window = 60
+    return max(0, limit), max(1, window)
+
+
+_RL_MAX, _RL_WIN = _configured_rate_limit()
+RATE_LIMITER = RateLimiter(max_requests=_RL_MAX, window_seconds=_RL_WIN)
+
+
+def resource_snapshot() -> dict:
+    """Return lightweight process health metrics without exposing sensitive data."""
+    return {
+        "uptime_seconds": round(max(0.0, time.monotonic() - STARTED_AT), 1),
+        "cache_entries": len(ANSWER_CACHE),
+        "cache_max_entries": ANSWER_CACHE.max_entries,
+        "rate_limit_requests": RATE_LIMITER.max_requests,
+        "rate_limit_window_seconds": RATE_LIMITER.window_seconds,
+    }
 
 
 @dataclass
@@ -214,6 +278,16 @@ class ProductionMiddleware:
             await send(message)
 
         try:
+            client = scope.get("client")
+            client_ip = client[0] if client else "unknown"
+            if scope["method"] in ("POST", "PUT", "PATCH") and scope["path"] != "/health":
+                allowed, retry_after = RATE_LIMITER.allow(client_ip)
+                if not allowed:
+                    return await JSONResponse(
+                        {"detail": "Too many requests. Please wait a moment and try again."},
+                        status_code=429,
+                        headers={"Retry-After": str(retry_after)},
+                    )(scope, receive, measured_send)
             if scope["method"] in ("POST", "PUT", "PATCH"):
                 body = bytearray()
                 while True:

@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -16,8 +17,26 @@ if str(ROOT) not in sys.path:
 
 try:
     from ui.i18n import LANGUAGES, translate
+    from ui.voice import build_voice_widget_html
+    from app.claim_prep import (
+        DOCUMENT_CHECKLIST,
+        GLOSSARY,
+        PHOTO_GUIDANCE,
+        VERIFIED_SOURCES,
+        build_printable_html_packet,
+        build_shareable_text_summary,
+    )
 except ModuleNotFoundError:
     from i18n import LANGUAGES, translate
+    from voice import build_voice_widget_html
+    from app.claim_prep import (
+        DOCUMENT_CHECKLIST,
+        GLOSSARY,
+        PHOTO_GUIDANCE,
+        VERIFIED_SOURCES,
+        build_printable_html_packet,
+        build_shareable_text_summary,
+    )
 
 LANGUAGE = "en"
 
@@ -222,7 +241,7 @@ if st.session_state.retry_request and st.button(t("Try again"), key="retry", typ
     else:
         st.session_state.service_error = None
         st.session_state.retry_request = None
-        accept_result(result, payload.get("query") or "Calculation confirmation")
+        accept_result(result, payload.get("query") or t("Calculation confirmation"))
     st.rerun()
 
 if section == "Estimate premium":
@@ -298,7 +317,9 @@ if section == "Estimate premium":
 if section == "Report crop loss":
     st.subheader(t("Know your reporting deadline"))
     st.info(
-        "For the localized-calamity / post-harvest cases covered by the cited guidelines, the reporting window is 72 hours. Do not wait for this app to submit a claim: contact your insurer, bank or agriculture office."
+        t(
+            "Verified reporting note: The 72-hour window applies only to applicable localized-calamity and post-harvest cases, not universally to every claim type. Call Krishi Rakshak Helpline 14447 (24/7 toll-free) for official assistance."
+        )
     )
     with st.form("loss_form"):
         date = st.date_input(
@@ -331,7 +352,9 @@ if section == "Report crop loss":
                     )
             except requests.exceptions.RequestException:
                 st.error(
-                    "The deadline service is unavailable. Please report urgent losses directly to your insurer."
+                    t(
+                        "The deadline service is unavailable. Please report urgent losses directly to your insurer."
+                    )
                 )
 
     @st.fragment(run_every="5s")
@@ -347,7 +370,9 @@ if section == "Report crop loss":
         with st.container(border=True):
             if seconds <= 0:
                 st.warning(
-                    "The calculated reporting window has passed. Contact your insurer or agriculture office promptly for guidance. This app cannot decide claim eligibility."
+                    t(
+                        "The calculated reporting window has passed. Contact your insurer or agriculture office promptly for guidance. This app cannot decide claim eligibility."
+                    )
                 )
             else:
                 st.metric(
@@ -362,42 +387,51 @@ if section == "Report crop loss":
             st.link_button(t("Read the official guidelines"), SOURCES["revamped_ogs_final.pdf"])
 
     render_clock()
-    with st.expander(t("Keep these ready"), expanded=True):
-        for item in [
-            "Crop and field location",
-            "Date, time and type of loss",
-            "Policy/application reference, if available",
-            "Photos of the damage, if safe to take",
-            "Insurer or bank contact and reporting acknowledgement",
-        ]:
-            st.checkbox(t(item), key="ready_" + item)
+    with st.expander(
+        t("Document completeness checklist (local only — nothing uploaded)"), expanded=True
+    ):
+        checked_docs = []
+        for idx, item in enumerate(DOCUMENT_CHECKLIST):
+            if st.checkbox(t(item), key=f"doc_ready_{idx}"):
+                checked_docs.append(item)
         st.caption(t("This is a personal checklist, not a submitted claim."))
-    if st.session_state.claim_clock_data:
-        data = st.session_state.claim_clock_data
-        note = "\n".join(
-            [
-                t("This is a personal checklist, not a submitted claim."),
-                str(data.get("loss_timestamp", "")),
-                t("Report by") + ": " + str(data.get("deadline_timestamp", "")),
-                *[t(c) for c in data.get("reporting_channels", [])],
-                *[
-                    t(c)
-                    for c in [
-                        "Crop and field location",
-                        "Date, time and type of loss",
-                        "Policy/application reference, if available",
-                        "Photos of the damage, if safe to take",
-                    ]
-                ],
-            ]
-        )
-        st.download_button(
-            t("Download my reporting note"),
-            note.encode("utf-8-sig"),
-            file_name="crop-loss-note.txt",
-            mime="text/plain",
-            key="download_note",
-        )
+    with st.expander(t("How to take helpful, safe field photos")):
+        for tip in PHOTO_GUIDANCE:
+            st.markdown(f"- {t(tip)}")
+    data = st.session_state.claim_clock_data or {}
+    share_summary = build_shareable_text_summary(
+        language=LANGUAGE,
+        loss_timestamp=str(data.get("loss_timestamp", "")),
+        deadline_timestamp=str(data.get("deadline_timestamp", "")),
+        checked_docs=checked_docs,
+        translate_fn=translate,
+    )
+    printable_html = build_printable_html_packet(
+        language=LANGUAGE,
+        loss_timestamp=str(data.get("loss_timestamp", "")),
+        deadline_timestamp=str(data.get("deadline_timestamp", "")),
+        checked_docs=checked_docs,
+        translate_fn=translate,
+    )
+    dl_cols = st.columns(2)
+    dl_cols[0].download_button(
+        t("Download offline printable checklist (HTML)"),
+        printable_html.encode("utf-8"),
+        file_name=f"fasalbima-claim-checklist-{LANGUAGE}.html",
+        mime="text/html",
+        key="download_html_packet",
+        width="stretch",
+    )
+    dl_cols[1].download_button(
+        t("Download my reporting note"),
+        share_summary.encode("utf-8-sig"),
+        file_name="crop-loss-note.txt",
+        mime="text/plain",
+        key="download_note",
+        width="stretch",
+    )
+    with st.expander(t("Copy-ready summary for WhatsApp / SMS")):
+        st.code(share_summary, language="text")
 
 if section == "Ask a question" and not st.session_state.messages:
     st.subheader(t("What would you like to know?"))
@@ -437,7 +471,8 @@ for index, message in enumerate(st.session_state.messages):
                     target = f"{url}#page={page}" if url and page and ".pdf" in url.lower() else url
                     if target and target not in seen:
                         st.link_button(
-                            f"[{number}] {title}" + (f" · page {page}" if page else ""), target
+                            f"[{number}] {title}" + (f" · {t('page')} {page}" if page else ""),
+                            target,
                         )
                         seen.add(target)
         if message["role"] == "assistant" and message.get("response_id"):
@@ -467,7 +502,7 @@ if pending:
             f"**{t('Land area')}:** {params.get('area')} {t('Hectares' if params.get('area_unit', 'ha') == 'ha' else 'Acres')}"
         )
         st.markdown(
-            f"**Scale of finance:** ₹{params.get('scale_of_finance', 0):,.2f} {'per acre' if params.get('scale_of_finance_unit') == 'per_acre' else 'per hectare'}"
+            f"**{t('Scale of finance')}:** ₹{params.get('scale_of_finance', 0):,.2f} {t('per acre' if params.get('scale_of_finance_unit') == 'per_acre' else 'per hectare')}"
         )
         st.caption(
             t(
@@ -492,9 +527,43 @@ if pending:
             submit(approved=False)
 
 if section == "Ask a question":
+    with st.expander(t("Voice input & read-aloud (optional)")):
+        consent = st.checkbox(
+            t(
+                "I consent to use my browser microphone. Browser speech recognition may process audio externally (not offline)."
+            ),
+            key="voice_consent",
+        )
+        if consent:
+            latest_assistant = next(
+                (
+                    m["content"]
+                    for m in reversed(st.session_state.messages)
+                    if m["role"] == "assistant"
+                ),
+                "",
+            )
+            components.html(build_voice_widget_html(LANGUAGE, latest_assistant), height=150)
     question = st.chat_input(t("Ask about your crop insurance…"), disabled=busy, key="question")
     if question:
         submit(question)
+with st.expander(t("Insurance terms explained simply (Glossary)")):
+    for entry in GLOSSARY:
+        localized = entry.get(LANGUAGE, entry["en"])
+        st.markdown(f"**{localized['term']}** — {localized['definition']}")
+with st.expander(t("Source freshness & applicability")):
+    st.caption(
+        t(
+            "District-level Maharashtra actuarial rates, notified crops, and cut-off dates vary by season. Verify current notifications on pmfby.gov.in or call 14447."
+        )
+    )
+    for src in VERIFIED_SOURCES:
+        badge = t("Historical source") if src["is_historical"] else t("Current framework")
+        st.markdown(
+            f"- [{src['title']}]({src['url']}) — *{badge}* ({src['publication_period']}; "
+            f"{t('Retrieved')}: {src['retrieved_date']}, {t('Verified')}: {src['verified_date']}). "
+            f"{src['limitation']}"
+        )
 st.divider()
 st.caption(
     t(

@@ -195,5 +195,106 @@ STRINGS.update(
             "स्थानिक कृषी अधिकारी / महसूल विभाग",
             "स्थानीय कृषि अधिकारी / राजस्व विभाग",
         ),
+        "Calculation confirmation": ("गणना संमती", "गणना पुष्टि"),
+        "Scale of finance": ("वित्तमान दर", "वित्तमान दर"),
+        "per acre": ("प्रति एकर", "प्रति एकड़"),
+        "per hectare": ("प्रति हेक्टर", "प्रति हेक्टेयर"),
+        "page": ("पृष्ठ", "पृष्ठ"),
+        "Crop and field location (village, taluka, district, survey/gat number)": (
+            "पीक आणि शेताचे ठिकाण (गाव, तालुका, जिल्हा, गट/सर्व्हे क्रमांक)",
+            "फसल और खेत का स्थान (गाँव, तालुका, जिला, सर्वे/खसरा नंबर)",
+        ),
+        "Date, approximate time and cause of loss (e.g., hailstorm, unseasonal rain, inundation)": (
+            "नुकसानीची तारीख, अंदाजे वेळ व कारण (उदा. गारपीट, अवकाळी पाऊस, पाणी साचणे)",
+            "नुकसान की तारीख, लगभग समय और कारण (जैसे ओलावृष्टि, बेमौसम बारिश, जलभराव)",
+        ),
+        "Policy or application receipt number, if available (do not share publicly)": (
+            "उपलब्ध असल्यास विमा पॉलिसी/अर्ज पावती क्रमांक (सार्वजनिक शेअर करू नका)",
+            "उपलब्ध हो तो पॉलिसी/आवेदन रसीद नंबर (सार्वजनिक साझा न करें)",
+        ),
+        "Land record copy — 7/12 (Satbara) and 8A extract in Maharashtra (or state RoR elsewhere)": (
+            "जमीन कागदपत्र — महाराष्ट्रात ७/१२ (सातबारा) व ८अ उतारा (इतर राज्यात RoR)",
+            "भूमि रिकॉर्ड — महाराष्ट्र में 7/12 व 8A उतारा (अन्य राज्यों में खतौनी/RoR)",
+        ),
+        "Sowing or crop declaration certificate, if requested by the insurer or state": (
+            "पेरणी प्रमाणपत्र किंवा पीक घोषणापत्र (विमा कंपनी/राज्याने मागितल्यास)",
+            "बुवाई प्रमाणपत्र या फसल घोषणापत्र (बीमा कंपनी/राज्य द्वारा माँगने पर)",
+        ),
+        "Bank passbook front page copy (keep private until official submission)": (
+            "बँक पासबुक पहिल्या पानाची प्रत (अधिकृत अर्जापर्यंत खाजगी ठेवा)",
+            "बैंक पासबुक के पहले पृष्ठ की प्रति (आधिकारिक जमा होने तक निजी रखें)",
+        ),
+        "Photographs of damaged crop (only if safe to capture; keep on your own phone)": (
+            "नुकसान झालेल्या पिकाचे फोटो (सुरक्षित असल्यासच; स्वतःच्या फोनवर ठेवा)",
+            "नुकसान हुई फसल की तस्वीरें (सुरक्षित हो तभी लें; अपने फोन में रखें)",
+        ),
+        "Official reporting acknowledgement or docket number (from 14447, App, bank or office)": (
+            "अधिकृत तक्रार/सूचना पावती किंवा डॉकेट क्रमांक (14447, अ‍ॅप, बँक किंवा कार्यालय)",
+            "आधिकारिक सूचना रसीद या डॉकेट नंबर (14447, ऐप, बैंक या कार्यालय)",
+        ),
+        "Safety first: never enter flooded fields, damaged structures, or storm areas for photos.": (
+            "प्रथम सुरक्षा: फोटोसाठी पुराच्या शेतात किंवा वादळी परिस्थितीत कधीही जाऊ नका.",
+            "सुरक्षा पहले: फोटो के लिए जलभराव या तूफ़ानी खेत में कभी प्रवेश न करें।",
+        ),
+        "Wide field shot: show the overall affected area and a visible landmark or field boundary.": (
+            "संपूर्ण शेताचा फोटो: नुकसानग्रस्त भाग आणि जवळची खूण किंवा बांध दिसेल असा फोटो घ्या.",
+            "पूरे खेत की फोटो: प्रभावित क्षेत्र और पास का निशान या मेड़ दिखाई दे।",
+        ),
+        "Close-up damage shot: clearly show broken stems, fallen grain, waterlogging, or hail marks.": (
+            "नुकसानीचा जवळचा फोटो: तुटलेली ताटे, गळलेले दाणे, पाणी साचणे किंवा गारपिटीच्या खुणा स्पष्ट दाखवा.",
+            "नुकसान की नजदीकी फोटो: टूटे डंठल, गिरे दाने, जलभराव या ओलावृष्टि के निशान स्पष्ट हों।",
+        ),
+        "Date, time & location note: keep phone timestamp/location on when capturing for official inspection.": (
+            "तारीख, वेळ व ठिकाणाची नोंद: शक्य असल्यास फोनवरील तारीख व लोकेशन चालू ठेवा.",
+            "तारीख, समय व स्थान नोट: निरीक्षण के लिए संभव हो तो फोन का टाइमस्टैम्प/लोकेशन चालू रखें।",
+        ),
+        "Document completeness checklist (local only — nothing uploaded)": (
+            "कागदपत्रांची तयारी यादी (फक्त तुमच्या फोनवर — काहीही अपलोड होत नाही)",
+            "दस्तावेज़ तैयारी सूची (केवल आपके उपकरण पर — कुछ भी अपलोड नहीं होता)",
+        ),
+        "How to take helpful, safe field photos": (
+            "उपयुक्त आणि सुरक्षित शेतातील फोटो कसे घ्यावेत",
+            "उपयोगी और सुरक्षित खेत की तस्वीरें कैसे लें",
+        ),
+        "Download offline printable checklist (HTML)": (
+            "ऑफलाइन प्रिंट करण्यायोग्य यादी डाउनलोड करा (HTML)",
+            "ऑफ़लाइन प्रिंट करने योग्य सूची डाउनलोड करें (HTML)",
+        ),
+        "Copy-ready summary for WhatsApp / SMS": (
+            "WhatsApp / SMS साठी तयार सारांश",
+            "WhatsApp / SMS के लिए तैयार सारांश",
+        ),
+        "Verified reporting note: The 72-hour window applies only to applicable localized-calamity and post-harvest cases, not universally to every claim type. Call Krishi Rakshak Helpline 14447 (24/7 toll-free) for official assistance.": (
+            "महत्त्वाची नोंद: ७२ तासांचा नियम फक्त लागू स्थानिक आपत्ती आणि कापणीपश्चात प्रकरणांसाठी आहे; सर्वच दाव्यांसाठी नाही. अधिकृत मदतीसाठी कृषी रक्षक हेल्पलाइन 14447 वर (२४ तास टोल-फ्री) संपर्क करा.",
+            "महत्वपूर्ण नोट: 72 घंटे का नियम केवल लागू स्थानीय आपदा व कटाई-पश्चात मामलों के लिए है, सभी दावों के लिए नहीं। आधिकारिक सहायता हेतु कृषि रक्षक हेल्पलाइन 14447 (24×7 टोल-फ्री) पर कॉल करें।",
+        ),
+        "Insurance terms explained simply (Glossary)": (
+            "विमा शब्दांचे सोपे अर्थ (शब्दकोश)",
+            "बीमा शब्दों के सरल अर्थ (शब्दावली)",
+        ),
+        "Source freshness & applicability": (
+            "स्रोत माहिती आणि लागू मर्यादा",
+            "स्रोत विवरण और लागू सीमाएँ",
+        ),
+        "District-level Maharashtra actuarial rates, notified crops, and cut-off dates vary by season. Verify current notifications on pmfby.gov.in or call 14447.": (
+            "महाराष्ट्रातील जिल्हानिहाय विमा दर, अधिसूचित पिके आणि अंतिम तारखा हंगामानुसार बदलतात. सध्याच्या सूचना pmfby.gov.in किंवा 14447 वर तपासा.",
+            "जिला-स्तरीय बीमा दरें, अधिसूचित फसलें और अंतिम तिथियाँ मौसम के अनुसार बदलती हैं। ताज़ा अधिसूचना pmfby.gov.in या 14447 पर जाँचें।",
+        ),
+        "Voice input & read-aloud (optional)": (
+            "आवाजाने विचारा व उत्तर ऐका (पर्यायी)",
+            "आवाज़ से पूछें और उत्तर सुनें (वैकल्पिक)",
+        ),
+        "I consent to use my browser microphone. Browser speech recognition may process audio externally (not offline).": (
+            "मायक्रोफोन वापरण्यास माझी संमती आहे. ब्राउझरची आवाज ओळख सेवा ऑडिओ बाह्य सर्व्हरवर पाठवू शकते (ऑफलाइन नाही).",
+            "मैं ब्राउज़र माइक्रोफ़ोन उपयोग की सहमति देता हूँ। ब्राउज़र वॉइस पहचान ऑडियो बाहरी सर्वर पर प्रोसेस कर सकती है (ऑफ़लाइन नहीं)।",
+        ),
+        "Your previous confirmation expired (for example after a server restart). Please submit the details again to calculate a fresh estimate.": (
+            "पूर्वीची संमती वेळ संपली आहे (उदा. सर्व्हर पुन्हा सुरू झाल्यामुळे). कृपया पुन्हा माहिती भरून नवा अंदाज काढा.",
+            "पिछली पुष्टि समाप्त हो गई है (जैसे सर्वर रीस्टार्ट के बाद)। नया अनुमान निकालने के लिए जानकारी फिर से दर्ज करें।",
+        ),
+        "Historical source": ("ऐतिहासिक स्रोत", "ऐतिहासिक स्रोत"),
+        "Current framework": ("सध्याची मार्गदर्शक चौकट", "वर्तमान दिशानिर्देश"),
+        "Retrieved": ("संकलन दिनांक", "प्राप्त तिथि"),
+        "Verified": ("तपासणी दिनांक", "सत्यापन तिथि"),
     }
 )

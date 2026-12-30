@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'day-12-*', 'day-13-*']
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
